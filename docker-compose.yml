@@ -1,0 +1,12 @@
+version: '3.3'
+services:
+  squid:
+    container_name: squid
+    restart: always
+    ports:
+      - '3128:3128'
+    volumes:
+      - './squidusers:/etc/squid/squidusers'
+      - './squid.conf:/etc/squid/squid.conf'
+      #- '/srv/docker/squid/cache:/var/spool/squid'
+    image: 'sameersbn/squid:3.5.27-2'
